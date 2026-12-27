@@ -1,0 +1,20 @@
+[workspace]
+members = [
+    "crates/mlplug-sdk",
+    "plugins/ai_denoise",
+    "plugins/privacy_mosaic",
+    "plugins/film_lut",
+    "plugins/voice_tune",
+    "plugins/gps_smooth",
+    "plugins/imu_stabilizer",
+    "plugins/frame_watermark",
+    "plugins/lowlight_boost",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,10 @@
+[package]
+name = "frame_watermark"
+version = "1.0.5"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+mlplug-sdk = { path = "../../crates/mlplug-sdk" }

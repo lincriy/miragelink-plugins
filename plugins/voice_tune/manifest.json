@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "voice_tune",
+  "version": "1.1.2",
+  "entry_wasm": "plugin.wasm",
+  "budget_ms": 15,
+  "max_memory_mb": 16,
+  "channels": ["audio"],
+  "fail_policy": "fail_open_bypass",
+  "placement": "edge_capable",
+  "permissions": {
+    "allowed_hosts": [],
+    "allow_private_hosts": false,
+    "allow_overlay": false,
+    "allow_shader_uniforms": false
+  }
+}

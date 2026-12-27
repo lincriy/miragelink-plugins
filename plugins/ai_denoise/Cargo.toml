@@ -1,0 +1,10 @@
+[package]
+name = "ai_denoise"
+version = "1.4.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+mlplug-sdk = { path = "../../crates/mlplug-sdk" }

@@ -1,0 +1,10 @@
+[package]
+name = "film_lut"
+version = "1.0.3"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+mlplug-sdk = { path = "../../crates/mlplug-sdk" }
