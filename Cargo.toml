@@ -4,9 +4,11 @@ members = [
     "plugins/ai_denoise",
     "plugins/privacy_mosaic",
     "plugins/film_lut",
+    "plugins/studio_beauty",
     "plugins/voice_tune",
     "plugins/gps_smooth",
     "plugins/imu_stabilizer",
+    "plugins/clipboard_guard",
     "plugins/frame_watermark",
     "plugins/lowlight_boost",
 ]

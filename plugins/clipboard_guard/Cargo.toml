@@ -1,0 +1,10 @@
+[package]
+name = "clipboard_guard"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mlplug-sdk = { path = "../../crates/mlplug-sdk" }

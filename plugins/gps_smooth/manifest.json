@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "gps_smooth",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "entry_wasm": "plugin.wasm",
   "budget_ms": 8,
   "max_memory_mb": 16,

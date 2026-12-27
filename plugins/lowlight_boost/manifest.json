@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "lowlight_boost",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "entry_wasm": "plugin.wasm",
   "budget_ms": 16,
   "max_memory_mb": 16,

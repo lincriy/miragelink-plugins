@@ -15,21 +15,25 @@ DIST = ROOT / "dist"
 TARGET_DIR = ROOT / "target" / "wasm32-unknown-unknown" / "release"
 
 REPO = os.environ.get("MLPLUG_REPO", "lincriy/miragelink-plugins")
-RELEASE_TAG = os.environ.get("MLPLUG_RELEASE_TAG", "v1.0.0")
+RELEASE_TAG = os.environ.get("MLPLUG_RELEASE_TAG", "v1.1.0")
 CDN_BASE = os.environ.get("MLPLUG_CDN_BASE", "https://download.miragelink.cn/plugins").rstrip("/")
+ASSET_BASE = os.environ.get(
+    "MLPLUG_ASSET_BASE",
+    f"https://raw.githubusercontent.com/{REPO}/main/assets",
+).rstrip("/")
 
 CATALOG = [
     {
         "id": "ai_denoise",
         "name": "AI 实时降噪",
-        "description": "消除风扇底噪与键盘敲击声",
+        "description": "110Hz 高通去嗡声 + 自适应底噪门限 + 键盘敲击抑制",
         "target_slot": "audio",
         "slot_label": "虚拟麦克风",
         "sensor_types": [],
         "icon_key": "denoise",
         "featured": True,
         "hero_badge": "AUDIO · DSP",
-        "hero_subtitle": "实时消除风扇底噪与键盘敲击声",
+        "hero_subtitle": "双频带实时消除风扇嗡声与键盘敲击",
         "est_latency_ms": 2.1,
         "param_name": "降噪强度",
         "param_min": 0,
@@ -38,34 +42,16 @@ CATALOG = [
         "param_unit": "%",
     },
     {
-        "id": "privacy_mosaic",
-        "name": "隐私马赛克",
-        "description": "自动模糊二维码与人脸敏感区域",
-        "target_slot": "camera",
-        "slot_label": "虚拟相机",
-        "sensor_types": [],
-        "icon_key": "mosaic",
-        "featured": True,
-        "hero_badge": "CAMERA · PRIVACY",
-        "hero_subtitle": "二维码与人脸敏感区域自动打码保护",
-        "est_latency_ms": 3.4,
-        "param_name": "马赛克粒度",
-        "param_min": 20,
-        "param_max": 100,
-        "param_default": 68,
-        "param_unit": "%",
-    },
-    {
         "id": "film_lut",
         "name": "胶片色彩 LUT",
-        "description": "实时加载电影级冷暖色域映射",
+        "description": "ACES 电影色调曲线 + Kodak 2383 青橙分离与 35mm 微颗粒",
         "target_slot": "camera",
         "slot_label": "虚拟相机",
         "sensor_types": [],
         "icon_key": "lut",
         "featured": True,
         "hero_badge": "CAMERA · LUT",
-        "hero_subtitle": "电影级冷暖胶片色域实时映射",
+        "hero_subtitle": "Kodak 2383 电影级冷暖色域与微颗粒",
         "est_latency_ms": 1.8,
         "param_name": "LUT 强度",
         "param_min": 0,
@@ -74,25 +60,97 @@ CATALOG = [
         "param_unit": "%",
     },
     {
+        "id": "studio_beauty",
+        "name": "人像柔光美颜",
+        "description": "YCbCr 肤色感知双边磨皮 + Pro-Mist 柔光辉光，背景文字锐利",
+        "target_slot": "camera",
+        "slot_label": "虚拟相机",
+        "sensor_types": [],
+        "icon_key": "lowlight",
+        "featured": True,
+        "hero_badge": "CAMERA · STUDIO",
+        "hero_subtitle": "肤色感知边缘保留磨皮，专为电脑虚拟相机打造",
+        "est_latency_ms": 2.6,
+        "param_name": "柔光强度",
+        "param_min": 0,
+        "param_max": 100,
+        "param_default": 65,
+        "param_unit": "%",
+    },
+    {
+        "id": "privacy_mosaic",
+        "name": "隐私马赛克",
+        "description": "4-Tap 抗闪烁像素打码 + Fail-Closed 隐私遮断保护",
+        "target_slot": "camera",
+        "slot_label": "虚拟相机",
+        "sensor_types": [],
+        "icon_key": "mosaic",
+        "featured": True,
+        "hero_badge": "CAMERA · PRIVACY",
+        "hero_subtitle": "异常自动隐私遮断 · 二维码与敏感画面实时打码",
+        "est_latency_ms": 3.2,
+        "param_name": "马赛克粒度",
+        "param_min": 20,
+        "param_max": 100,
+        "param_default": 68,
+        "param_unit": "%",
+    },
+    {
+        "id": "imu_stabilizer",
+        "name": "全传感器稳像滤波",
+        "description": "One-Euro 自适应滤波覆盖加速度 / 陀螺仪 / 磁力计 / 气压光线",
+        "target_slot": "sensor",
+        "slot_label": "定位与传感",
+        "sensor_types": ["accel", "gyro", "mag", "baro", "light", "proximity"],
+        "icon_key": "imu",
+        "featured": True,
+        "hero_badge": "SENSOR · 9-DOF",
+        "hero_subtitle": "低速极稳、高速零滞后的全轴 One-Euro 滤波器",
+        "est_latency_ms": 0.6,
+        "param_name": "低通滤波强度",
+        "param_min": 10,
+        "param_max": 100,
+        "param_default": 76,
+        "param_unit": "%",
+    },
+    {
+        "id": "clipboard_guard",
+        "name": "剪贴板隐私脱敏",
+        "description": "跨端同步自动拦截私钥、API Key、JWT、手机号与身份证号",
+        "target_slot": "sensor",
+        "slot_label": "跨端剪贴板",
+        "sensor_types": ["gps"],
+        "icon_key": "generic",
+        "featured": False,
+        "hero_badge": "PRIVACY · CLIPBOARD",
+        "hero_subtitle": "跨端剪贴板与录屏演示防凭据泄露",
+        "est_latency_ms": 0.3,
+        "param_name": "脱敏严格度",
+        "param_min": 50,
+        "param_max": 100,
+        "param_default": 100,
+        "param_unit": "%",
+    },
+    {
         "id": "voice_tune",
-        "name": "声线微调",
-        "description": "低延迟基频与人声温暖度调节",
+        "name": "广播级声线塑形",
+        "description": "Biquad 暖声低架 + 3.2kHz 清晰度峰 + 广播级人声压限",
         "target_slot": "audio",
         "slot_label": "虚拟麦克风",
         "sensor_types": [],
         "icon_key": "voice",
         "featured": False,
-        "est_latency_ms": 2.8,
-        "param_name": "基频偏移",
+        "est_latency_ms": 2.4,
+        "param_name": "基频与暖度",
         "param_min": -60,
         "param_max": 60,
-        "param_default": -25,
+        "param_default": -20,
         "param_unit": "ct",
     },
     {
         "id": "gps_smooth",
-        "name": "坐标平滑偏移",
-        "description": "抑制 GPS 定位漂移与跳点毛刺",
+        "name": "坐标平滑与防飞点",
+        "description": "速度门限剔除 GPS 飞点 + 自适应坐标与圆周航向角平滑",
         "target_slot": "sensor",
         "slot_label": "定位与传感",
         "sensor_types": ["gps"],
@@ -106,34 +164,16 @@ CATALOG = [
         "param_unit": "%",
     },
     {
-        "id": "imu_stabilizer",
-        "name": "全传感器稳像滤波",
-        "description": "加速度 / 陀螺仪 / 磁力计 / 气压光线全轴降噪",
-        "target_slot": "sensor",
-        "slot_label": "定位与传感",
-        "sensor_types": ["accel", "gyro", "mag", "baro", "light", "proximity"],
-        "icon_key": "imu",
-        "featured": True,
-        "hero_badge": "SENSOR · 9-DOF",
-        "hero_subtitle": "加速度 / 陀螺仪 / 磁力计 / 气压光线全轴滤波",
-        "est_latency_ms": 0.6,
-        "param_name": "低通滤波强度",
-        "param_min": 10,
-        "param_max": 100,
-        "param_default": 76,
-        "param_unit": "%",
-    },
-    {
         "id": "frame_watermark",
-        "name": "画面时间戳水印",
-        "description": "叠加广播级时间与帧率工程浮标",
+        "name": "广播取景框浮标",
+        "description": "GLSL 安全框对焦标尺 + 脉冲 REC 指示 + Overlay 工程浮标",
         "target_slot": "camera",
         "slot_label": "虚拟相机",
         "sensor_types": [],
         "icon_key": "watermark",
         "featured": False,
         "est_latency_ms": 0.9,
-        "param_name": "水印透明度",
+        "param_name": "浮标透明度",
         "param_min": 20,
         "param_max": 100,
         "param_default": 88,
@@ -142,13 +182,13 @@ CATALOG = [
     {
         "id": "lowlight_boost",
         "name": "暗光动态增亮",
-        "description": "弱光环境下低噪点曝光补偿",
+        "description": "3×3 边缘保留双边降噪 + 暗部选择性提亮（高光不过曝）",
         "target_slot": "camera",
         "slot_label": "虚拟相机",
         "sensor_types": [],
         "icon_key": "lowlight",
         "featured": False,
-        "est_latency_ms": 4.1,
+        "est_latency_ms": 3.8,
         "param_name": "暗部增益",
         "param_min": 0,
         "param_max": 100,
@@ -196,7 +236,6 @@ def pack_plugin(meta: dict) -> dict:
     data = archive_path.read_bytes()
     sha256 = hashlib.sha256(data).hexdigest()
 
-    # Optional Ed25519 signature when MLPLUG_SIGNING_KEY (hex 32-byte seed) is provided in CI.
     signature = ""
     signing_key_hex = os.environ.get("MLPLUG_SIGNING_KEY", "").strip()
     if signing_key_hex:
@@ -209,6 +248,8 @@ def pack_plugin(meta: dict) -> dict:
 
     gh_url = f"https://github.com/{REPO}/releases/download/{RELEASE_TAG}/{archive_name}"
     cdn_url = f"{CDN_BASE}/{RELEASE_TAG}/{archive_name}"
+    icon_file = ROOT / "assets" / "icons" / f"{pid}.webp"
+    cover_file = ROOT / "assets" / "covers" / f"{pid}.webp"
 
     return {
         "id": pid,
@@ -231,8 +272,8 @@ def pack_plugin(meta: dict) -> dict:
         "download_url": gh_url,
         "mirror_url": cdn_url,
         "icon_key": meta["icon_key"],
-        "icon_url": "",
-        "cover_url": "",
+        "icon_url": f"{ASSET_BASE}/icons/{pid}.webp" if icon_file.is_file() else "",
+        "cover_url": f"{ASSET_BASE}/covers/{pid}.webp" if cover_file.is_file() else "",
         "featured": bool(meta.get("featured", False)),
         "hero_badge": meta.get("hero_badge", ""),
         "hero_subtitle": meta.get("hero_subtitle", ""),
@@ -248,28 +289,23 @@ def pack_plugin(meta: dict) -> dict:
 
 def main():
     build_wasm()
-    entries = [pack_plugin(item) for item in CATALOG]
+    plugins = [pack_plugin(m) for m in CATALOG]
     registry = {
         "schema_version": 1,
-        "repo": REPO,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "release_tag": RELEASE_TAG,
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "mirrors": [
-            {"id": "r2", "label": "R2 边缘镜像", "registry_url": f"{CDN_BASE}/registry.json"},
-            {
-                "id": "github",
-                "label": "GitHub 官方源",
-                "registry_url": f"https://raw.githubusercontent.com/{REPO}/main/registry.json",
-            },
-        ],
-        "plugins": entries,
+        "mirrors": {
+            "primary": f"{CDN_BASE}/registry.json",
+            "fallback": f"https://raw.githubusercontent.com/{REPO}/main/registry.json",
+        },
+        "plugins": plugins,
     }
-    reg_path = ROOT / "registry.json"
-    reg_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (DIST / "registry.json").write_text(reg_path.read_text(encoding="utf-8"), encoding="utf-8")
-    print(f"Built {len(entries)} official .mlplug packages -> {DIST}")
-    for e in entries:
-        print(f"  - {e['id']} v{e['version']} ({e['size_bytes']} B, sha256={e['sha256'][:12]}...)")
+    raw = json.dumps(registry, ensure_ascii=False, indent=2) + "\n"
+    (ROOT / "registry.json").write_text(raw, encoding="utf-8")
+    (DIST / "registry.json").write_text(raw, encoding="utf-8")
+    print(f"Built {len(plugins)} official .mlplug archives into {DIST}")
+    for p in plugins:
+        print(f"  - {p['id']} v{p['version']} ({p['size_bytes']} B) sha256={p['sha256'][:12]}...")
 
 
 if __name__ == "__main__":

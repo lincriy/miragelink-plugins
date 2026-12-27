@@ -9,7 +9,7 @@ on:
       release_tag:
         description: "Release tag (e.g. v1.0.0)"
         required: true
-        default: "v1.0.0"
+        default: "v1.1.0"
 
 permissions:
   contents: write
@@ -28,6 +28,9 @@ jobs:
 
       - name: Install Python signing dependency
         run: python3 -m pip install --quiet cryptography
+
+      - name: Run Rust unit tests
+        run: cargo test --workspace
 
       - name: Compile all .mlplug packages and generate registry.json
         env:

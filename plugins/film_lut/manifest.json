@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "film_lut",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "entry_wasm": "plugin.wasm",
   "budget_ms": 12,
   "max_memory_mb": 16,
